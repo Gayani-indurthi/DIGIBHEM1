@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Chatbot - Login</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .login-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .login-logo {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .login-card h2 {
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .form-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      outline: none;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--accent), #1d4ed8);
+      color: rgb(108, 102, 102);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+    }
+    .demo-info {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: var(--bot-bg);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .error {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+    .success {
+      background: #dcfce7;
+      color: #16a34a;
+      padding: 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+    .mode-toggle {
+      display: flex;
+      margin-bottom: 1.5rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--border);
+    }
+    .toggle-btn {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .toggle-btn.active {
+      background: var(--accent);
+      color: rgb(255, 255, 255);
+    }
+    .auth-links {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .switch-link {
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .switch-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-logo">🤖</div>
+      <h2>Welcome to Chatbot</h2>
+      <div class="mode-toggle">
+        <button type="button" class="toggle-btn {{ 'active' if mode == 'login' }}" onclick="switchMode('login')">Login</button>
+        <button type="button" class="toggle-btn {{ 'active' if mode == 'register' }}" onclick="switchMode('register')">Register</button>
+      </div>
+      <form id="loginForm" method="POST" action="/login">
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if success %}
+        <div class="success">{{ success }}</div>
+        {% endif %}
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required minlength="6">
+        </div>
+        <input type="hidden" name="action" id="action" value="login">
+        <button type="submit" class="login-btn" id="submitBtn">Login</button>
+      </form>
+      <div class="auth-links">
+        <a href="/login?mode=register" class="switch-link">Don't have account? Register</a><br>
+        <a href="/login?mode=login" class="switch-link">Have account? Login</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function switchMode(mode) {
+      document.getElementById('action').value = mode;
+      document.querySelector('.toggle-btn.active').classList.remove('active');
+      event.target.classList.add('active');
+      document.getElementById('submitBtn').textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+    }
+    
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      const btn = document.querySelector('.login-btn');
+      btn.textContent = 'Processing...';
+      btn.disabled = true;
+    });
+  </script>
+</body>
+</html>
+
